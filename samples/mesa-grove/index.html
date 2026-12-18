@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesa Grove Lawn Co. (sample design) | McCandless Web Studio</title>
+<meta name="description" content="Sample design by McCandless Web Studio for a made-up lawn care company in inland North County San Diego.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2E22">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root{--forest:#0F2E22;--pine:#1B4A36;--leaf:#2E7A50;--lime:#C6EE6A;--mist:#F1F5EF;--paper:#FFFFFF;--ink:#13201A;--mute:#5D6B63;--line:#DCE4DA}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.d{font-family:Outfit,system-ui,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.08}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:14px;font:700 16px/1 "DM Sans",sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.b-lime{background:var(--lime);color:var(--forest)}.b-lime:hover{background:#D6F78D}
+.b-forest{background:var(--forest);color:#fff}.b-forest:hover{background:var(--pine)}
+.b-glass{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(8px)}.b-glass:hover{background:rgba(255,255,255,.24)}
+.b-out{border-color:var(--forest);color:var(--forest)}.b-out:hover{background:var(--forest);color:#fff}
+.stock{position:absolute;right:12px;bottom:12px;font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.85);color:var(--mute)}
+
+.flag{background:#13303A;color:#E4EFEF;font:500 12.5px/1.4 "DM Sans",sans-serif;text-align:center;padding:7px 16px}.flag a{color:#F4B63F;font-weight:700}
+
+.nav{position:absolute;left:0;right:0;z-index:20;color:#fff}
+.nav-row{display:flex;align-items:center;gap:32px;min-height:84px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo b{font:700 21px/1 Outfit,sans-serif;letter-spacing:-.02em}
+.logo span{font-size:14px;opacity:.8}
+.links{display:flex;gap:28px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.88}.links a:hover{opacity:1}
+.nav .btn{min-height:46px;padding:0 20px;font-size:15px}
+
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,30,22,.55) 0%,rgba(10,30,22,.15) 30%,rgba(10,30,22,.25) 55%,rgba(10,30,22,.88) 100%)}
+.hero-in{width:100%;padding-bottom:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.hero h1{margin-top:20px;font-size:clamp(38px,4.6vw,66px);max-width:12ch}
+.hero-p{margin-top:20px;font-size:17px;max-width:30em;opacity:.9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.quick{justify-self:end;width:min(380px,100%);padding:24px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.quick h2{font:600 20px/1.2 Outfit,sans-serif;letter-spacing:-.02em}
+.quick .ql{margin-top:16px;font-size:14px;font-weight:700}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes label{margin:0;text-align:center;padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;cursor:pointer;font-weight:600}
+.sizes input:checked+label{border-color:var(--forest);background:var(--forest);color:#fff}
+.sizes input:focus-visible+label{outline:3px solid var(--leaf);outline-offset:2px}
+.q-out{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.q-out span{font-size:14px;color:var(--mute)}
+.q-out b{font:500 34px/1 Outfit,sans-serif;letter-spacing:-.02em}
+.q-out small{font:500 15px "DM Sans";color:var(--mute)}
+.quick .btn{width:100%;margin-top:14px}
+
+.facts{background:var(--forest);color:#fff}
+.facts ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts li{padding:22px 0 22px 24px;border-left:1px solid rgba(255,255,255,.14);font-size:14.5px;color:#BFD0C6}
+.facts li:first-child{border:0;padding-left:0}
+.facts b{display:block;color:#fff;font:600 18px/1.3 Outfit,sans-serif}
+
+.sec{padding:clamp(88px,11vw,140px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.head h2{font-size:clamp(30px,3.2vw,46px)}
+.head p{color:var(--mute);max-width:32em}
+
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc article{border-radius:24px;overflow:hidden;background:var(--mist);display:flex;flex-direction:column}
+.svc .ph{position:relative;aspect-ratio:9/10;overflow:hidden}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.svc article:hover .ph img{transform:scale(1.05)}
+.svc .in{padding:22px}
+.svc h3{font:500 21px/1.15 Outfit,sans-serif;letter-spacing:-.015em}
+.svc .pr{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--lime);color:var(--forest)}
+.svc p{margin-top:10px;color:var(--mute);font-size:15.5px}
+
+.est-sec{background:var(--mist)}
+.est{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;align-items:stretch}
+.panel{padding:clamp(26px,3.6vw,44px);border-radius:28px;background:#fff;border:1px solid var(--line)}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.lbl output{font:500 28px/1 Outfit,sans-serif;letter-spacing:-.02em}
+.yard{position:relative;margin:24px 0 10px;height:150px;border-radius:20px;overflow:hidden;background:#E9E1CF}
+.yard-fill{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,#3F8C55 0 26px,#2E7A50 26px 52px);transition:width .15s ease}
+.yard-house{position:absolute;right:16px;bottom:16px;width:64px;height:54px}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--forest);height:30px}
+.ticks{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute)}
+.freq{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;border:0;padding:0}
+.freq input{position:absolute;opacity:0;pointer-events:none}
+.freq label{padding:13px 18px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:15px;cursor:pointer}
+.freq input:checked+label{background:var(--forest);border-color:var(--forest);color:#fff}
+.freq input:focus-visible+label{outline:3px solid var(--leaf);outline-offset:2px}
+.out{padding:clamp(26px,3.6vw,44px);border-radius:28px;background:var(--forest);color:#fff;display:flex;flex-direction:column}
+.out .k{font-size:15px;color:#BFD0C6}
+.out .big{margin-top:8px;font:500 clamp(48px,4.6vw,64px)/1 Outfit,sans-serif;letter-spacing:-.03em}
+.out .big small{font:500 18px "DM Sans";letter-spacing:0;color:#BFD0C6}
+.out ul{margin:22px 0 28px;display:grid;gap:10px;font-size:15.5px}
+.out li{display:flex;gap:10px;align-items:baseline}
+.out li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);transform:translateY(-2px)}
+.out .btn{margin-top:auto}
+.out .fine{margin-top:10px;font-size:12.5px;color:#BFD0C6;text-align:center}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{padding:30px;border-radius:24px;background:var(--mist)}
+.steps .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--lime);color:var(--forest);font:700 18px/1 Outfit,sans-serif}
+.steps h3{margin-top:20px;font:500 21px/1.2 Outfit,sans-serif;letter-spacing:-.015em}
+.steps p{margin-top:10px;color:var(--mute)}
+
+.gal{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:280px 280px;gap:16px}
+.gal figure{position:relative;border-radius:24px;overflow:hidden}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:14px;top:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{padding:clamp(26px,3.6vw,44px);border-radius:28px;border:1px solid var(--line)}
+.box h2{font-size:clamp(26px,2.4vw,34px)}
+.box>p{margin-top:10px;color:var(--mute)}
+.slot{margin-top:22px;padding:22px;border-radius:18px;border:2px dashed var(--line);background:var(--mist)}
+.stars{color:#E2A93B;letter-spacing:4px;font-size:18px}
+.slot p{margin-top:8px;color:var(--mute)}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.towns li{padding:10px 16px;border-radius:12px;background:var(--mist);font-weight:700;font-size:15px}
+.route{margin-top:18px;font-size:14.5px;color:var(--mute)}
+
+.faq{max-width:880px}
+.faq h2{font-size:clamp(30px,3.2vw,46px);margin-bottom:26px}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 0;display:flex;justify-content:space-between;gap:20px;font:500 18px/1.3 Outfit,sans-serif;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:8px;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 4v12M4 10h12' stroke='%230F2E22' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--mute);max-width:60ch}
+
+.band{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:clamp(100px,13vw,170px) 0}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,30,22,.9),rgba(10,30,22,.35))}
+.band h2{font-size:clamp(34px,4vw,58px);max-width:13ch}
+.band p{margin-top:20px;max-width:30em;opacity:.9}
+
+footer{background:var(--forest);color:#BFD0C6;font-size:14px;padding:40px 0 120px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{display:block;color:#fff;font:700 18px Outfit,sans-serif;margin-bottom:6px}
+footer a{color:#fff}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:1.2fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .btn{min-height:50px}
+
+@media (max-width:1000px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+ .hero-in,.head,.est,.two{grid-template-columns:1fr}
+ .quick{justify-self:start}
+ .facts ul{grid-template-columns:1fr 1fr}.facts li:nth-child(3){border:0;padding-left:0}.facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+ .steps{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:260px 200px}.gal figure:first-child{grid-column:span 2;grid-row:auto}
+ .links{display:none}.nav .btn{margin-left:auto}
+}
+@media (max-width:620px){
+ .svc{grid-template-columns:1fr}
+ .dock{display:grid}.cta .btn{flex:1 1 100%}.nav .btn{display:none}
+ .logo span{display:none}
+ .hero{min-height:0;padding-top:104px}
+ .hero::before{background:linear-gradient(180deg,rgba(10,30,22,.78) 0%,rgba(10,30,22,.62) 45%,rgba(10,30,22,.92) 100%)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Mesa Grove Lawn Co. (sample design)","description":"Sample design by McCandless Web Studio. Not a real business.","areaServed":["Escondido","San Marcos","Vista","Valley Center","Poway","Rancho Bernardo"]}</script>
+</head>
+<body>
+<p class="flag">Sample design by <a href="../../">McCandless Web Studio</a>. Mesa Grove Lawn Co. is a made-up business; prices are examples and photos are stock.</p>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#C6EE6A"/><path d="M7 23c3-7 6-10 10-10s7 3 10 10" fill="none" stroke="#0F2E22" stroke-width="2.6" stroke-linecap="round"/><path d="M7 27h20" stroke="#0F2E22" stroke-width="2.6" stroke-linecap="round"/></svg><b>Mesa Grove</b><span>Lawn Co.</span></a>
+    <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#price">Price your yard</a><a href="#area">Area</a><a href="#faq">FAQ</a></nav>
+    <a class="btn b-lime" href="tel:+17605550176">(760) 555-0176</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <img src="img/hero.jpg" alt="A large home with a freshly striped front lawn and curved driveway" width="2200" height="1400" fetchpriority="high">
+  <div class="wrap hero-in">
+    <div>
+      <span class="tag"><i></i>Taking new yards in Escondido and San Marcos</span>
+      <h1 class="d" id="h1">Your lawn, handled. Every week.</h1>
+      <p class="hero-p">Mowing, edging and cleanup for inland North County homes. Same crew, same day, and a text the morning we're coming.</p>
+      <div class="cta"><a class="btn b-lime" href="#price">Price your yard</a><a class="btn b-glass" href="sms:+17605550176">Text us your address</a></div>
+    </div>
+    <form class="quick" id="quick" aria-label="Quick price">
+      <h2>What's your yard like?</h2>
+      <p class="ql">Lawn size</p>
+      <div class="sizes">
+        <input type="radio" name="qs" id="qs1" value="2000"><label for="qs1">Small</label>
+        <input type="radio" name="qs" id="qs2" value="4000" checked><label for="qs2">Medium</label>
+        <input type="radio" name="qs" id="qs3" value="7000"><label for="qs3">Large</label>
+      </div>
+      <div class="q-out" aria-live="polite"><span>Weekly mow from</span><b id="q-price">$60 <small>a visit</small></b></div>
+      <a class="btn b-forest" href="#price">See full estimate</a>
+    </form>
+  </div>
+  <span class="stock">Stock photo</span>
+</section>
+
+<section class="facts" aria-label="Why Mesa Grove">
+  <div class="wrap"><ul>
+    <li><b>Same crew</b>Every visit, same faces</li>
+    <li><b>Morning text</b>Before we pull up</li>
+    <li><b>Clippings hauled</b>Nothing left behind</li>
+    <li><b>Skip any week</b>No fee, just text</li>
+  </ul></div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="svc-h">Everything your yard needs.</h2><p>One crew for the weekly mow and the once-a-season jobs. Prices are starting points for an average yard.</p></div>
+    <div class="svc">
+      <article><div class="ph"><img src="img/mow.jpg" alt="Man pushing a lawn mower beside a house" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>Weekly mowing</h3><span class="pr">from $45 a visit</span><p>Mow, string-trim, edge every hard line and blow off the walks.</p></div></article>
+      <article><div class="ph"><img src="img/edge.jpg" alt="Man using a string trimmer on a lawn edge" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>Edging and trim</h3><span class="pr">included weekly</span><p>Crisp lines along drives, beds and sidewalks, every time.</p></div></article>
+      <article><div class="ph"><img src="img/hedge.jpg" alt="Shaped hedges along a long green lawn" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>Hedges</h3><span class="pr">from $85</span><p>Shaped by hand, not hacked flat. Green waste hauled away.</p></div></article>
+      <article><div class="ph"><img src="img/cleanup.jpg" alt="Crew mowing and trimming a yard" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>Cleanups</h3><span class="pr">from $180</span><p>Overgrown yard, move-out or before a party. One visit, done.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec est-sec" id="price" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="price-h">Price your yard in ten seconds.</h2><p>Slide to your lawn size and pick how often. That's the price we'll quote, unless there's a surprise when we see it.</p></div>
+    <div class="est">
+      <div class="panel">
+        <label class="lbl" for="size">Lawn size <output id="size-out" for="size">4,000 sq ft</output></label>
+        <div class="yard" aria-hidden="true"><div class="yard-fill" id="yard-fill" style="width:40%"></div><svg class="yard-house" viewBox="0 0 64 54"><path d="M4 26L32 4l28 22v25H4z" fill="#fff" stroke="#0F2E22" stroke-width="3" stroke-linejoin="round"/><rect x="25" y="33" width="14" height="18" fill="#2E7A50"/></svg></div>
+        <input type="range" id="size" min="1000" max="10000" step="500" value="4000" aria-describedby="size-help">
+        <div class="ticks" id="size-help"><span>Small front yard</span><span>Corner lot</span><span>Half acre+</span></div>
+        <fieldset class="freq">
+          <legend style="position:absolute;left:-9999px">How often</legend>
+          <input type="radio" name="f" id="f1" value="weekly" checked><label for="f1">Weekly</label>
+          <input type="radio" name="f" id="f2" value="every two weeks"><label for="f2">Every two weeks</label>
+          <input type="radio" name="f" id="f3" value="one-time"><label for="f3">One-time cleanup</label>
+        </fieldset>
+      </div>
+      <div class="out" aria-live="polite">
+        <span class="k" id="est-k">Weekly, per visit</span>
+        <p class="big" id="est-price">$60 <small>per visit</small></p>
+        <ul id="est-inc"><li>Mow, edge and blow</li><li>Clippings hauled away</li><li>About 4 visits a month</li></ul>
+        <a class="btn b-lime" id="est-send" href="sms:+17605550176">Text this quote to book</a>
+        <p class="fine">Opens a text with your yard size and plan filled in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="how-h">Getting started is a text.</h2><p>New yards join each day's route every Monday.</p></div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Text your address</h3><p>We check your yard on the map and send a price and your route day.</p></li>
+      <li><span class="n">2</span><h3>First visit</h3><p>Same crew from then on. You get a text the morning we're coming.</p></li>
+      <li><span class="n">3</span><h3>Pay after</h3><p>Card on file, billed after each visit. Skip a week anytime.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="gal-h">Yards we keep sharp.</h2><p>On a real site, these are the crew's own photos. Stock photos stand in for this sample.</p></div>
+    <div class="gal">
+      <figure><img src="img/g1.jpg" alt="Two men mowing and trimming a front lawn" loading="lazy"><figcaption>Weekly route</figcaption></figure>
+      <figure><img src="img/g2.jpg" alt="Close-up of thick green grass" loading="lazy"><figcaption>Fresh cut</figcaption></figure>
+      <figure><img src="img/g3.jpg" alt="House with a lawn and landscaping" loading="lazy"><figcaption>Front yards</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="area" style="padding-top:0" aria-label="Reviews and service area">
+  <div class="wrap two">
+    <div class="box"><h2 class="d">What neighbors say.</h2><p>On a real site, the business's own Google reviews show here.</p>
+      <div class="slot"><span class="stars" aria-hidden="true">★★★★★</span><p><strong style="color:var(--ink)">Your real Google reviews go here,</strong> with your rating and review count. We never write reviews for you.</p></div></div>
+    <div class="box"><h2 class="d">Where we mow.</h2><p>Inland North County. Not sure if you're in range? Text your cross streets.</p>
+      <ul class="towns"><li>Escondido</li><li>San Marcos</li><li>Vista</li><li>Valley Center</li><li>Poway</li><li>Rancho Bernardo</li></ul>
+      <p class="route">Crews out Mon–Fri, 7am–4pm. Office texts until 6pm.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <h2 class="d" id="faq-h">Questions.</h2>
+    <details><summary>Do I need to be home?</summary><p>No. Just leave the side gate unlocked on your route day.</p></details>
+    <details><summary>What if it rains?</summary><p>We shift your visit a day and text you. No extra charge.</p></details>
+    <details><summary>Can I pause for vacation?</summary><p>Yes. Text us the dates and we'll skip those weeks.</p></details>
+    <details><summary>Do you do irrigation repair?</summary><p>We check drip lines and swap leaking emitters. Bigger repairs we'll quote first.</p></details>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="band-h">
+  <img src="img/cta.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="d" id="band-h">Get on the route this week.</h2>
+    <p>Text your address and we'll send your price and your day.</p>
+    <div class="cta"><a class="btn b-lime" href="tel:+17605550176">Call (760) 555-0176</a><a class="btn b-glass" href="sms:+17605550176">Text us</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b>Mesa Grove Lawn Co.</b>Lawn care for inland North County.</div><p>Sample design, not a real business. Phone number is a fictional 555 number. Photos from Unsplash.<br>Designed and built by <a href="../../">McCandless Web Studio</a>.</p></div></footer>
+
+<div class="dock"><a class="btn b-forest" href="tel:+17605550176">Call now</a><a class="btn b-out" href="sms:+17605550176">Text us</a></div>
+
+<script>
+(function(){
+  function fmt(n){return n.toLocaleString('en-US')}
+  function base(v){return Math.round((40+v/1000*5)/5)*5}
+  // hero quick card
+  var qp=document.getElementById('q-price');
+  document.querySelectorAll('input[name=qs]').forEach(function(r){r.addEventListener('change',function(){qp.innerHTML='$'+base(+r.value)+' <small>a visit</small>';var s=document.getElementById('size');s.value=r.value;upd();})});
+  // full estimator
+  var s=document.getElementById('size'),out=document.getElementById('size-out'),fill=document.getElementById('yard-fill'),pr=document.getElementById('est-price'),k=document.getElementById('est-k'),inc=document.getElementById('est-inc'),send=document.getElementById('est-send');
+  function upd(){
+    var v=+s.value,f=document.querySelector('input[name=f]:checked').value,b=base(v),price,unit,items;
+    out.textContent=fmt(v)+' sq ft';fill.style.width=(v/10000*100)+'%';
+    if(f==='weekly'){price=b;unit='per visit';k.textContent='Weekly, per visit';items=['Mow, edge and blow','Clippings hauled away','About $'+fmt(b*4)+' a month']}
+    else if(f==='every two weeks'){price=b+10;unit='per visit';k.textContent='Every two weeks, per visit';items=['Mow, edge and blow','Clippings hauled away','About $'+fmt((b+10)*2)+' a month']}
+    else{price=Math.round(b*3.2/5)*5;unit='one time';k.textContent='One-time cleanup';items=['Mow, edge, trim and weed','Beds cleared and blown','Green waste hauled away']}
+    pr.innerHTML='$'+fmt(price)+' <small>'+unit+'</small>';
+    inc.innerHTML=items.map(function(i){return '<li>'+i+'</li>'}).join('');
+    send.href='sms:+17605550176?&body='+encodeURIComponent('Hi Mesa Grove, my lawn is about '+fmt(v)+" sq ft. I'd like "+f+' service (quote $'+fmt(price)+' '+unit+'). My address is ');
+  }
+  s.addEventListener('input',upd);document.querySelectorAll('input[name=f]').forEach(function(r){r.addEventListener('change',upd)});upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corner Bracket Handyman (sample design) | McCandless Web Studio</title>
+<meta name="description" content="Sample design by McCandless Web Studio for a made-up handyman in central San Diego.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400..700&display=swap">
+<style>
+:root{--stone:#F6F4EF;--card:#FFFFFF;--navy:#14202E;--navy2:#1E2E40;--orange:#EE6A24;--ink:#14202E;--mute:#5E6670;--line:#E3DFD5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.65 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.d{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:700;font-stretch:92%;font-variation-settings:"wdth" 92;letter-spacing:-.02em;line-height:1.05}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:10px;font:700 16px/1 "Public Sans",sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.b-or{background:var(--orange);color:#fff}.b-or:hover{background:#D85A17}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:var(--navy2)}
+.b-out{border-color:var(--navy);color:var(--navy)}.b-out:hover{background:var(--navy);color:#fff}
+.b-white{background:#fff;color:var(--navy)}
+.stock{position:absolute;right:12px;bottom:12px;font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.88);color:var(--mute)}
+
+.flag{background:#13303A;color:#E4EFEF;font:500 12.5px/1.4 "Public Sans",sans-serif;text-align:center;padding:7px 16px}.flag a{color:#F4B63F;font-weight:700}
+
+.nav{background:var(--stone);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-row{display:flex;align-items:center;gap:30px;min-height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{display:block;font:800 21px/1 Archivo,sans-serif;font-stretch:90%;letter-spacing:-.01em}
+.logo small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.links{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:#3A4450}.links a:hover{color:var(--orange)}
+.nav .btn{min-height:46px;padding:0 18px;font-size:15px}
+
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:#FFE6D6;color:#A6400B}
+.hero h1{margin-top:22px;font-size:clamp(40px,4.8vw,70px);max-width:13ch}
+.hero h1 span{color:var(--orange)}
+.lede{margin-top:20px;font-size:17px;color:#3A4450;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.stats div{padding:18px 18px 0 0}
+.stats div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats b{display:block;font:700 26px/1 Archivo,sans-serif;font-stretch:92%;letter-spacing:-.015em}
+.stats span{font-size:14px;color:var(--mute)}
+.hero-ph{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:14/15;box-shadow:0 40px 80px -40px rgba(20,32,46,.6)}
+.hero-ph img{width:100%;height:100%;object-fit:cover}
+.hero-note{position:absolute;left:18px;bottom:18px;right:18px;max-width:300px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.hero-note b{display:block;font-size:15px}
+.hero-note span{font-size:14px;color:var(--mute)}
+.hero-ph .stock{top:12px;bottom:auto}
+
+.sec{padding:clamp(88px,11vw,140px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.head h2{font-size:clamp(32px,3.4vw,50px)}
+.head p{color:var(--mute);max-width:32em}
+
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc article{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.svc .ph{position:relative;aspect-ratio:9/7;overflow:hidden}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.svc article:hover .ph img{transform:scale(1.05)}
+.svc .in{padding:20px 22px 24px}
+.svc h3{font:700 20px/1.15 Archivo,sans-serif;font-stretch:94%;letter-spacing:-.01em}
+.svc .t{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--orange)}
+.svc p{margin-top:8px;color:var(--mute);font-size:15px}
+
+.fix-sec{background:var(--navy);color:#fff}
+.fix-sec .head p{color:#AEB8C4}
+.fix{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:start}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.job{position:relative}
+.job input{position:absolute;opacity:0;pointer-events:none}
+.job label{display:grid;grid-template-columns:26px 1fr auto;gap:4px 14px;align-items:center;padding:18px;border-radius:14px;background:var(--navy2);border:1.5px solid transparent;cursor:pointer;transition:border-color .2s,background .2s;height:100%}
+.job label:hover{border-color:rgba(238,106,36,.5)}
+.job label::before{content:"";grid-row:1 / span 2;width:24px;height:24px;border-radius:7px;border:2px solid #5D6E82}
+.job input:checked+label{border-color:var(--orange);background:#26384D}
+.job input:checked+label::before{background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--orange)}
+.job input:focus-visible+label{outline:3px solid var(--orange);outline-offset:3px}
+.job b{font-size:16.5px}
+.job small{grid-column:2;color:#AEB8C4;font-size:13.5px}
+.job em{grid-row:1 / span 2;grid-column:3;font-style:normal;font-size:13px;color:#AEB8C4}
+.sheet{position:sticky;top:96px;padding:28px;border-radius:22px;background:#fff;color:var(--ink)}
+.sheet h3{font:700 22px/1.1 Archivo,sans-serif;font-stretch:92%}
+.sheet ol{margin:18px 0;padding:14px 0 14px 22px;list-style:decimal;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);min-height:70px;font-size:15px;display:grid;gap:4px}
+.sheet .empty{list-style:none;margin-left:-22px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.row span{color:var(--mute);font-size:14px}
+.row b{font:700 30px/1 Archivo,sans-serif;font-stretch:92%;letter-spacing:-.015em}
+.sheet .btn{width:100%;margin-top:20px}
+.sheet .fine{margin-top:10px;font-size:12.5px;color:var(--mute);text-align:center}
+
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rate{padding:30px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.rate.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rate h3{font:700 20px/1.1 Archivo,sans-serif;font-stretch:94%}
+.rate .p{margin-top:16px;font:700 40px/1 Archivo,sans-serif;font-stretch:90%;letter-spacing:-.02em}
+.rate .p small{font:500 15px "Public Sans";letter-spacing:0;color:var(--mute)}
+.rate.hi .p small,.rate.hi p:last-child{color:#AEB8C4}
+.rate p:last-child{margin-top:12px;color:var(--mute);font-size:15.5px}
+.not{margin-top:16px;padding:18px 22px;border-radius:14px;border:1.5px dashed #CFC8B8;color:var(--mute);font-size:15px}
+.not b{color:var(--ink)}
+
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.gal figure{position:relative;border-radius:20px;overflow:hidden}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:14px;top:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{padding:clamp(26px,3.6vw,44px);border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.box h2{font-size:clamp(26px,2.4vw,36px)}
+.box>p{margin-top:10px;color:var(--mute)}
+.slot{margin-top:22px;padding:22px;border-radius:16px;border:2px dashed var(--line);background:var(--stone)}
+.stars{color:var(--orange);letter-spacing:4px;font-size:18px}
+.slot p{margin-top:8px;color:var(--mute)}
+.hoods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hoods li{padding:10px 15px;border-radius:10px;background:var(--stone);font-weight:700;font-size:15px}
+
+.faq{max-width:880px}
+.faq h2{font-size:clamp(32px,3.4vw,50px);margin-bottom:26px}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 0;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:800 26px/1 Archivo,sans-serif;color:var(--orange);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--mute);max-width:60ch}
+
+.band{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:clamp(100px,13vw,170px) 0}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,32,46,.94),rgba(20,32,46,.5))}
+.band h2{font-size:clamp(36px,4.2vw,60px);max-width:13ch}
+.band p{margin-top:20px;max-width:30em;color:#D4DAE1}
+
+footer{background:var(--navy);color:#AEB8C4;font-size:14px;padding:40px 0 120px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{display:block;color:#fff;font:800 19px Archivo,sans-serif;font-stretch:90%;margin-bottom:6px}
+footer a{color:#fff}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:1.2fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(246,244,239,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .btn{min-height:50px}
+
+@media (max-width:1000px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+ .hero-grid,.head,.fix,.two{grid-template-columns:1fr}
+ .sheet{position:static}
+ .rates{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 180px 180px}.gal figure:first-child{grid-column:span 2;grid-row:auto}
+ .links{display:none}.nav .btn{margin-left:auto}
+}
+@media (max-width:620px){
+ .svc,.jobs{grid-template-columns:1fr}
+ .dock{display:grid}.cta .btn{flex:1 1 100%}.nav .btn{display:none}
+ .stats b{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Corner Bracket Handyman (sample design)","description":"Sample design by McCandless Web Studio. Not a real business.","areaServed":["North Park","Hillcrest","South Park","Normal Heights","Kensington","La Mesa"]}</script>
+</head>
+<body>
+<p class="flag">Sample design by <a href="../../">McCandless Web Studio</a>. Corner Bracket Handyman is a made-up business; prices are examples and photos are stock.</p>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14202E"/><path d="M12 10v18h18" fill="none" stroke="#EE6A24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 28L28 12" stroke="#EE6A24" stroke-width="3" stroke-linecap="round"/></svg><span><b>Corner Bracket</b><small>Handyman, central San Diego</small></span></a>
+    <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#list">Fix list</a><a href="#rates">Rates</a><a href="#area">Area</a></nav>
+    <a class="btn b-or" href="tel:+16195550118">(619) 555-0118</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">Two-hour minimum. No mystery bills.</span>
+      <h1 class="d" id="h1">Your whole fix list. <span>One visit.</span></h1>
+      <p class="lede">Doors that stick, the ceiling fan still in the box, the hole the doorknob made. Tap what you need, text us the list, and we show up with the right parts.</p>
+      <div class="cta"><a class="btn b-or" href="#list">Build your fix list</a><a class="btn b-out" href="tel:+16195550118">Call (619) 555-0118</a></div>
+      <div class="stats"><div><b>$80</b><span>an hour</span></div><div><b>2 hr</b><span>minimum visit</span></div><div><b>At cost</b><span>parts, with receipt</span></div></div>
+    </div>
+    <div class="hero-ph">
+      <img src="img/hero.jpg" alt="Two carpenters cutting trim on a miter saw inside a bright room" width="1400" height="1500" fetchpriority="high">
+      <span class="stock">Stock photo</span>
+      <div class="hero-note"><b>Mon–Sat, 8am–5pm</b><span>North Park to La Mesa. Older homes are our favorite.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" style="padding-top:0" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="svc-h">The jobs on every list.</h2><p>Small jobs done right, in one trip. If it needs a licensed trade, we'll tell you up front.</p></div>
+    <div class="svc">
+      <article><div class="ph"><img src="img/mount.jpg" alt="Man holding a power drill" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>TVs and shelves</h3><span class="t">about 45 min each</span><p>Into studs, level, cables tucked.</p></div></article>
+      <article><div class="ph"><img src="img/light.jpg" alt="Man on a ladder working near a ceiling" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>Fans and lights</h3><span class="t">about 1.5 hr</span><p>Swap fixtures on an existing box.</p></div></article>
+      <article><div class="ph"><img src="img/drywall.jpg" alt="Hands smoothing plaster on a wall with trowels" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>Drywall patches</h3><span class="t">about 1 hr</span><p>Patched, textured and ready to paint.</p></div></article>
+      <article><div class="ph"><img src="img/drill.jpg" alt="Close-up of a hand using a power drill" loading="lazy"><span class="stock">Stock photo</span></div><div class="in"><h3>Doors and hardware</h3><span class="t">about 40 min</span><p>Sticking doors, new locks and hinges.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec fix-sec" id="list" aria-labelledby="list-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="list-h">Build your fix list.</h2><p>Tap every job on your list. You'll see the time and a price range, then text the whole thing to us in one go.</p></div>
+    <div class="fix">
+      <div class="jobs" id="jobs">
+        <div class="job"><input type="checkbox" id="j1" data-m="45" value="Hang a TV or shelves"><label for="j1"><b>Hang a TV or shelves</b><small>Per item</small><em>45 min</em></label></div>
+        <div class="job"><input type="checkbox" id="j2" data-m="60" value="Patch drywall"><label for="j2"><b>Patch drywall</b><small>Up to fist-size</small><em>1 hr</em></label></div>
+        <div class="job"><input type="checkbox" id="j3" data-m="90" value="Install a ceiling fan or light"><label for="j3"><b>Ceiling fan or light</b><small>Existing box</small><em>1.5 hr</em></label></div>
+        <div class="job"><input type="checkbox" id="j4" data-m="40" value="Fix a sticking door"><label for="j4"><b>Fix a sticking door</b><small>Plane, rehang or strike</small><em>40 min</em></label></div>
+        <div class="job"><input type="checkbox" id="j5" data-m="45" value="Replace a faucet"><label for="j5"><b>Replace a faucet</b><small>You buy it or we do</small><em>45 min</em></label></div>
+        <div class="job"><input type="checkbox" id="j6" data-m="30" value="Re-caulk a tub"><label for="j6"><b>Re-caulk a tub</b><small>Mildew-proof caulk</small><em>30 min</em></label></div>
+        <div class="job"><input type="checkbox" id="j7" data-m="60" value="Assemble furniture"><label for="j7"><b>Assemble furniture</b><small>Per big piece</small><em>1 hr</em></label></div>
+        <div class="job"><input type="checkbox" id="j8" data-m="30" value="Swap smoke detectors"><label for="j8"><b>Swap smoke detectors</b><small>Up to 4</small><em>30 min</em></label></div>
+      </div>
+      <aside class="sheet" aria-live="polite">
+        <h3>Your list</h3>
+        <ol id="sheet-list"><li class="empty">Nothing yet. Tap a job.</li></ol>
+        <div class="row"><span>Time</span><b id="sheet-time">2 hr</b></div>
+        <div class="row"><span>Labor</span><b id="sheet-price">$160</b></div>
+        <a class="btn b-or" id="sheet-send" href="sms:+16195550118">Text this list</a>
+        <p class="fine">2-hour minimum. Parts at cost. Opens a text with your list filled in.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rates" aria-labelledby="rates-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="rates-h">Straight rates.</h2><p>One hourly rate, billed in half hours after the minimum. You'll know the range before we start.</p></div>
+    <div class="rates">
+      <div class="rate"><h3>Short visit</h3><p class="p">$160 <small>2 hours</small></p><p>Most fix lists fit here.</p></div>
+      <div class="rate hi"><h3>Half day</h3><p class="p">$300 <small>4 hours</small></p><p>A long list or a small project, like a new vanity.</p></div>
+      <div class="rate"><h3>Full day</h3><p class="p">$560 <small>8 hours</small></p><p>Move-in prep, rental turnovers, honey-do marathons.</p></div>
+    </div>
+    <p class="not"><b>Not us:</b> big remodels, roofing, gas lines or main electrical. We'll point you to someone good.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="head"><h2 class="d" id="gal-h">On the job.</h2><p>On a real site, these are the handyman's own job photos. Stock photos stand in for this sample.</p></div>
+    <div class="gal">
+      <figure><img src="img/deck.jpg" alt="Workers building a wooden deck frame" loading="lazy"><figcaption>Decks and repairs</figcaption></figure>
+      <figure><img src="img/saw.jpg" alt="Cutting a board with a circular saw" loading="lazy"><figcaption>Trim and cuts</figcaption></figure>
+      <figure><img src="img/measure.jpg" alt="Hand holding a tape measure" loading="lazy"><figcaption>Measured once</figcaption></figure>
+      <figure><img src="img/drywall.jpg" alt="Plastering a wall" loading="lazy"><figcaption>Walls</figcaption></figure>
+      <figure><img src="img/mount.jpg" alt="Holding a power tool" loading="lazy"><figcaption>Installs</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="area" style="padding-top:0" aria-label="Reviews and service area">
+  <div class="wrap two">
+    <div class="box"><h2 class="d">What customers say.</h2><p>On a real site, the business's own Google reviews show here.</p>
+      <div class="slot"><span class="stars" aria-hidden="true">★★★★★</span><p><strong style="color:var(--ink)">Your real Google reviews go here,</strong> with your rating and review count. We never write reviews for you.</p></div></div>
+    <div class="box"><h2 class="d">Around the neighborhood.</h2><p>Central San Diego and the inner east county.</p>
+      <ul class="hoods"><li>North Park</li><li>Hillcrest</li><li>South Park</li><li>Normal Heights</li><li>Kensington</li><li>University Heights</li><li>La Mesa</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <h2 class="d" id="faq-h">Questions.</h2>
+    <details><summary>Do you bring the parts?</summary><p>Yes, if you tell us what's on the list. Parts are billed at cost with the receipt.</p></details>
+    <details><summary>Are you licensed?</summary><p>On a real site, the business states its own license and insurance details here. We'd never guess them.</p></details>
+    <details><summary>How soon can you come?</summary><p>Usually within the week. Text your list and we'll send a few times.</p></details>
+    <details><summary>What if a job runs long?</summary><p>We tell you before we go past the range we gave you. No surprises on the bill.</p></details>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="band-h">
+  <img src="img/cta.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="d" id="band-h">Send us your list.</h2>
+    <p>Text a photo of the job or the whole list. We'll reply with a time and a price range.</p>
+    <div class="cta"><a class="btn b-or" href="sms:+16195550118">Text your list</a><a class="btn b-white" href="tel:+16195550118">Call (619) 555-0118</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b>Corner Bracket Handyman</b>Small jobs done right, central San Diego.</div><p>Sample design, not a real business. Phone number is a fictional 555 number. Photos from Unsplash.<br>Designed and built by <a href="../../">McCandless Web Studio</a>.</p></div></footer>
+
+<div class="dock"><a class="btn b-or" href="tel:+16195550118">Call now</a><a class="btn b-out" href="sms:+16195550118">Text us</a></div>
+
+<script>
+(function(){
+  var jobs=document.querySelectorAll('#jobs input'),list=document.getElementById('sheet-list'),t=document.getElementById('sheet-time'),p=document.getElementById('sheet-price'),send=document.getElementById('sheet-send');
+  function upd(){
+    var mins=0,names=[];jobs.forEach(function(j){if(j.checked){mins+=+j.dataset.m;names.push(j.value)}});
+    list.innerHTML=names.length?names.map(function(n){return '<li>'+n+'</li>'}).join(''):'<li class="empty">Nothing yet. Tap a job.</li>';
+    var hrs=Math.max(2,Math.ceil(mins/30)/2);
+    t.textContent=(hrs%1?hrs.toFixed(1):hrs)+' hr';
+    var lo=hrs*80,hi=names.length?(hrs+.5)*80:lo;
+    p.textContent=lo===hi?'$'+lo:'$'+lo+'–'+hi;
+    send.href='sms:+16195550118?&body='+encodeURIComponent('Hi Corner Bracket, my fix list: '+(names.join('; ')||'(add jobs)')+'. Estimated '+t.textContent+'.');
+  }
+  jobs.forEach(function(j){j.addEventListener('change',upd)});upd();
+})();
+</script>
+</body>
+</html>
