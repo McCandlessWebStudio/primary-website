@@ -1,6 +1,6 @@
 # McCandless Web Studio: main website
 
-Plain HTML, CSS and JavaScript, no build step. Hosted on Cloudflare Pages.
+Plain HTML, CSS and JavaScript, no build step. The website lives in `public/`. Hosted on Cloudflare (static assets, see `wrangler.jsonc`).
 
 ## What's here
 - `index.html`, `styles.css`, `main.js`: the studio site
